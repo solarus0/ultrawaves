@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ site.langue }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+{%- set titrePage = (title + " · " + site.titre) if title else site.titre %}
+{%- set resume = description or site.description %}
+<title>{{ titrePage }}</title>
+<meta name="description" content="{{ resume }}">
+{% if page.url and page.url != "/404.html" %}<link rel="canonical" href="{{ site.url }}{{ page.url }}">{% endif %}
+<meta property="og:site_name" content="{{ site.titre }}">
+<meta property="og:title" content="{{ title or site.titre }}">
+<meta property="og:description" content="{{ resume }}">
+<meta property="og:type" content="{{ 'article' if estArticle else 'website' }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:locale" content="fr_FR">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/icone.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{{ site.titre }}" href="/flux.xml">
+<link rel="preload" href="/polices/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style/site.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="entete bande">
+<a class="marque" href="/">{{ site.titre }}</a>
+<nav aria-label="Navigation principale">
+<a href="/articles/"{% if page.url == "/articles/" %} aria-current="page"{% endif %}>Articles</a>
+<a href="/a-propos/"{% if page.url == "/a-propos/" %} aria-current="page"{% endif %}>À propos</a>
+<a href="/flux.xml">RSS</a>
+</nav>
+</header>
+<main id="contenu">
+{{ content | safe }}
+</main>
+<footer class="pied bande">
+<p>{{ site.titre }}</p>
+<nav aria-label="Pied de page"><a href="/articles/">Tous les articles</a><a href="/a-propos/">À propos</a><a href="/flux.xml">Flux RSS</a></nav>
+</footer>
+<script src="/script/site.js" defer></script>
+</body>
+</html>

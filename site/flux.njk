@@ -1,0 +1,23 @@
+---
+permalink: /flux.xml
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.langue }}">
+<title>{{ site.titre }}</title>
+<subtitle>{{ site.description }}</subtitle>
+<link href="{{ site.url }}/flux.xml" rel="self"/>
+<link href="{{ site.url }}/"/>
+<id>{{ site.url }}/</id>
+<updated>{% if collections.articles.length %}{{ collections.articles[0].date | horodatage }}{% else %}1970-01-01T00:00:00Z{% endif %}</updated>
+<author><name>{{ site.auteur }}</name></author>
+{% for a in collections.articles | limite(20) %}
+<entry>
+<title>{{ a.data.title }}</title>
+<link href="{{ site.url }}{{ a.url }}"/>
+<id>{{ site.url }}{{ a.url }}</id>
+<updated>{{ a.date | horodatage }}</updated>
+<summary>{{ a.data.description }}</summary>
+<content type="html">{{ a.content | liensComplets | escape }}</content>
+</entry>
+{% endfor %}
+</feed>

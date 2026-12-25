@@ -1,0 +1,9 @@
+{%- macro etiquettes(tags) -%}
+{%- if tags and tags.length %}<ul class="etiquettes">{% for tag in tags %}<li><a href="/etiquettes/{{ tag | adresseEtiquette }}/">{{ tag }}</a></li>{% endfor %}</ul>{% endif -%}
+{%- endmacro -%}
+
+{%- macro lignes(articles) -%}
+<ul class="lignes">
+{% for a in articles %}<li><time datetime="{{ a.date | dateISO }}">{{ a.date | dateCourte }}</time><a href="{{ a.url }}">{{ a.data.title }}</a></li>
+{% endfor %}</ul>
+{%- endmacro -%}

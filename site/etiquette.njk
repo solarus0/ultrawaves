@@ -1,0 +1,16 @@
+---
+pagination:
+  data: collections.etiquettes
+  size: 1
+  alias: etiquette
+layout: base.njk
+permalink: "/etiquettes/{{ etiquette.adresse }}/"
+eleventyComputed:
+  title: "Étiquette : {{ etiquette.nom }}"
+---
+{% from "liste.njk" import lignes %}
+<div class="bande corps">
+<h1>{{ etiquette.nom }}</h1>
+{{ lignes(etiquette.articles) }}
+<p><a class="suite" href="/articles/">Voir tous les articles</a></p>
+</div>

@@ -1,0 +1,26 @@
+---
+layout: base.njk
+permalink: /
+---
+{% from "liste.njk" import etiquettes %}
+<section class="une">
+<div class="bande"><h1>{{ site.titre }}</h1><p>{{ site.description }}</p></div>
+{% vagues site.titre, { largeur: 1200, hauteur: 420, rubans: 9 } %}
+</section>
+<section class="bande derniers">
+<h2>Derniers articles</h2>
+<ul class="cartes">
+{% for a in collections.articles | limite(site.articlesEnAccueil) %}
+<li>
+{% vagues a.fileSlug, { largeur: 400, hauteur: 200, rubans: 6 } %}
+<p class="infos"><time datetime="{{ a.date | dateISO }}">{{ a.date | dateLongue }}</time>{% if a.data.exemple %}<span>Exemple</span>{% endif %}{% if a.data.draft %}<span>Brouillon</span>{% endif %}</p>
+<h3><a href="{{ a.url }}">{{ a.data.title }}</a></h3>
+<p>{{ a.data.description }}</p>
+{{ etiquettes(a.data.tags) }}
+</li>
+{% else %}
+<li>Aucun article pour l'instant.</li>
+{% endfor %}
+</ul>
+<p><a class="suite" href="/articles/">Voir tous les articles</a></p>
+</section>

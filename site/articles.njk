@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /articles/
+title: Articles
+---
+{% from "liste.njk" import lignes %}
+<div class="bande corps">
+<h1>Articles</h1>
+<ul class="etiquettes">
+{% for e in collections.etiquettes %}<li><a href="/etiquettes/{{ e.adresse }}/">{{ e.nom }} ({{ e.articles.length }})</a></li>
+{% endfor %}</ul>
+{% for annee, articles in collections.articles | parAnnee %}
+<section class="annee"><h2>{{ annee }}</h2>{{ lignes(articles) }}</section>
+{% endfor %}
+</div>
