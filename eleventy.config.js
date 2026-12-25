@@ -7,7 +7,9 @@ const reglages = JSON.parse(readFileSync(new URL("./site.json", import.meta.url)
 const enLocal = process.env.ELEVENTY_RUN_MODE !== "build";
 
 // GitHub Actions fournit l'adresse réelle du site (voir .github/workflows).
-const url = (process.env.SITE_URL || reglages.url).replace(/\/+$/, "");
+// Elle commence par http:// tant que le certificat n'est pas prêt : on garde
+// https:// pour que les adresses du flux RSS ne changent pas ensuite.
+const url = (process.env.SITE_URL || reglages.url).replace(/\/+$/, "").replace(/^http:\/\/(?!localhost)/, "https://");
 const pathPrefix = `${process.env.SITE_CHEMIN || ""}/`;
 
 const dateLongue = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" });
