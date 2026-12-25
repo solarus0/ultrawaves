@@ -5,18 +5,18 @@
 
 :root{
   color-scheme:light dark;
-  --fond:light-dark(#fff,#0c1130);
-  --encre:light-dark(#0e1333,#eef2ff);
-  --discret:light-dark(#525a7d,#a9b3d9);
-  --trait:light-dark(#d5daee,#2a3263);
-  --lien:light-dark(#1b2fd6,#9fd0ff);
-  --champ:light-dark(#1b2fd6,#1a2796);
-  --code:light-dark(#eef2ff,#151c47);
-  --accent:#ff5b3d;
-  --ton0:light-dark(#4d6bf0,#3349c4);
-  --ton1:light-dark(#9fd0ff,#7db4ee);
-  --ton2:light-dark(#1423a0,#111a68);
-  --ton3:light-dark(#e6f2ff,#cfe4ff);
+  --fond:light-dark(#fff,#101a17);
+  --encre:light-dark(#17302a,#e4f1eb);
+  --discret:light-dark(#50695f,#9db8ad);
+  --trait:light-dark(#d3e5dc,#2a3d36);
+  --lien:light-dark(#14694f,#93dcc0);
+  --champ:light-dark(#e6f6ef,#16261f);
+  --code:light-dark(#f0f8f4,#18251f);
+  --accent:light-dark(#6fc3a3,#4f9a7e);
+  --ton0:light-dark(#d5efe3,#1c332a);
+  --ton1:light-dark(#bfe6d5,#244237);
+  --ton2:light-dark(#a5dac3,#2f5547);
+  --ton3:light-dark(#f3fbf7,#1a2c25);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -29,7 +29,7 @@ h2{font-size:1.6rem}
 h3{font-size:1.25rem}
 a{color:var(--lien);text-underline-offset:.18em}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:3px solid var(--lien);outline-offset:3px}
 img{max-width:100%;height:auto}
 time{white-space:nowrap}
 .bande{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
@@ -45,16 +45,16 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 .vagues{display:block;width:100%}
 .ton0{fill:var(--ton0)}.ton1{fill:var(--ton1)}.ton2{fill:var(--ton2)}.ton3{fill:var(--ton3)}.accent{fill:var(--accent)}
 
-.une,.titre-article{background:var(--champ);color:#fff}
-.une .bande{padding-block:clamp(36px,6vw,72px) 0}
-.une h1{font-size:clamp(2.7rem,11vw,7.5rem);font-stretch:125%;letter-spacing:-.035em;line-height:1}
+.une,.titre-article{background:var(--champ);color:var(--encre)}
+.une .bande{padding-block:clamp(32px,4.5vw,56px) 0}
+.une h1{font-size:clamp(2.4rem,7vw,4.6rem);font-stretch:125%;letter-spacing:-.035em;line-height:1}
 .une p{font-size:1.2rem;max-width:34ch;margin:14px 0 0}
-.une .vagues{height:clamp(220px,34vw,400px)}
+.une .vagues{height:clamp(130px,18vw,220px)}
 
 .derniers{padding-block:clamp(36px,5vw,68px)}
 .cartes{list-style:none;padding:0;margin:26px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:40px 28px}
 .cartes li{position:relative}
-.cartes .vagues{height:160px;background:var(--champ)}
+.cartes .vagues{height:120px;background:var(--champ)}
 .cartes h3 a{color:inherit;text-decoration:none}
 .cartes h3 a::after{content:"";position:absolute;inset:0}
 .cartes li:hover h3 a{text-decoration:underline;text-decoration-thickness:2px}
@@ -68,11 +68,10 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickn
 .etiquettes a{display:block;padding:4px 12px;border:1px solid var(--trait);border-radius:99px;color:var(--encre);text-decoration:none;font-size:.9rem}
 .etiquettes a:hover{border-color:var(--lien);color:var(--lien)}
 
-.titre-article .infos{color:#dfe8ff}
 .titre-article .bande{padding-block:clamp(28px,5vw,60px) 0}
 .titre-article h1{max-width:22ch}
 .chapo{font-size:1.2rem;line-height:1.45;max-width:56ch;margin:16px 0 0}
-.titre-article .vagues{height:clamp(90px,13vw,160px);margin-top:12px}
+.titre-article .vagues{height:clamp(64px,8vw,100px);margin-top:12px}
 
 .corps{padding-block:clamp(32px,5vw,60px)}
 .texte,.exemple{max-width:68ch}
@@ -97,8 +96,8 @@ pre,code{font-variant-ligatures:none}
 .code pre{padding-top:52px}
 .token.comment{color:var(--discret);font-style:italic}
 .token.keyword,.token.builtin,.token.tag,.token.function{color:var(--lien)}
-.token.string,.token.attr-value{color:light-dark(#a8260c,#ffa48f)}
-.token.number,.token.boolean,.token.parameter,.token.attr-name{color:light-dark(#00626e,#7fdce8)}
+.token.string,.token.attr-value{color:light-dark(#8a4a12,#e8b98a)}
+.token.number,.token.boolean,.token.parameter,.token.attr-name{color:light-dark(#2b5f86,#9cc9e8)}
 
 .voisins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:28px;border-top:1px solid var(--trait)}
 .voisins a{font-weight:650;text-decoration:none}
@@ -115,5 +114,5 @@ pre,code{font-variant-ligatures:none}
 h1+.lignes{margin-block:24px}
 @media(max-width:560px){.annee{grid-template-columns:1fr;gap:8px}}
 
-.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;max-width:none;background:var(--champ);color:#fff;padding-block:18px;margin-top:auto}
+.pied{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;max-width:none;background:var(--champ);color:var(--encre);padding-block:18px;margin-top:auto}
 .pied p{font:750 1.1rem Archivo,system-ui,sans-serif;font-stretch:115%;margin:8px 0}
